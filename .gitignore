@@ -1,0 +1,82 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Odoo
+*.log
+filestore/
+sessions/
+.vscode/
+.idea/
+.DS_Store
+
+# Docker
+.docker/
+docker-compose.override.yml
+
+# Respaldos de base de datos
+*.sql
+*.dump
+*.bak
+
+# Archivos de configuración local
+.env
+local_settings.py
+
+# Archivos temporales
+*.swp
+*.swo
+*~
+*.bak
+*.orig
+*.tmp
+
+# Archivos de registro
+logs/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Directorios de dependencias
+node_modules/
+bower_components/
+
+# Archivos de caché
+.cache/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Archivos específicos de Odoo
+odoo-web.log
+odoo-server.log
+.odoorc
+.odoorpc
+
+# Archivos de datos generados
+data/
+custom_addons/**/static/description/icon.png
+
+# Archivos de configuración específicos del sistema
+.directory
+Thumbs.db
+ehthumbs.db
+Desktop.ini

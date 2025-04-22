@@ -1,0 +1,51 @@
+FROM python:3.11-slim
+
+# Instala dependencias de sistema
+RUN apt-get update && apt-get install -y \
+    git \
+    gcc \
+    g++ \
+    libxml2-dev \
+    libxslt-dev \
+    libpq-dev \
+    libsasl2-dev \
+    libldap2-dev \
+    libjpeg-dev \
+    libffi-dev \
+    libssl-dev \
+    libjpeg-dev \
+    libjpeg62-turbo-dev \
+    liblcms2-dev \
+    libblas-dev \
+    libatlas-base-dev \
+    libevent-dev \
+    libtiff-dev \
+    libwebp-dev \
+    zlib1g-dev \
+    curl \
+    sudo \
+    && apt-get clean \
+    && rm -rf /var/lib/apt/lists/*
+
+# Crea el usuario odoo
+RUN useradd -m -d /opt/odoo -U -r -s /bin/bash odoo
+
+# Setea el directorio de trabajo
+WORKDIR /opt/odoo
+
+# Copia todo el proyecto (core de Odoo y custom_addons)
+COPY ./odoo ./odoo
+COPY ./custom_addons ./custom_addons
+COPY ./odoo.conf ./odoo.conf
+
+# Instala las dependencias de Python
+RUN pip install --upgrade pip && pip install -r odoo/requirements.txt
+
+# Expone el puerto de Odoo
+EXPOSE 8069
+
+# Cambia a usuario odoo
+USER odoo
+
+# Comando por defecto para iniciar Odoo
+CMD ["python", "odoo/odoo-bin", "-c", "odoo.conf"]
