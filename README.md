@@ -69,6 +69,12 @@ Para detener los contenedores:
    docker compose down
    ```
 
+## Reiniciar Odoo
+Para reiniciar los contenedores:
+   ```
+   docker compose restart odoo
+   ```
+
 ## Solución de problemas comunes
 ### Error: "Database odoo not initialized"
 Si encuentras este error, necesitas inicializar la base de datos con el módulo base:

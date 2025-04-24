@@ -38,8 +38,16 @@ COPY ./odoo ./odoo
 COPY ./custom_addons ./custom_addons
 COPY ./odoo.conf ./odoo.conf
 
+# Crea directorios necesarios y asigna permisos
+RUN mkdir -p /opt/odoo/.local/share/Odoo/filestore \
+    && mkdir -p /opt/odoo/.local/share/Odoo/sessions \
+    && chown -R odoo:odoo /opt/odoo
+
 # Instala las dependencias de Python
 RUN pip install --upgrade pip && pip install -r odoo/requirements.txt
+
+# Instala inotify para el autoreload
+RUN pip install inotify
 
 # Expone el puerto de Odoo
 EXPOSE 8069

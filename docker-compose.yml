@@ -27,8 +27,14 @@ services:
       - ./odoo:/opt/odoo/odoo
       - ./custom_addons:/opt/odoo/custom_addons
       - ./odoo.conf:/opt/odoo/odoo.conf
+      - odoo-filestore:/opt/odoo/.local/share/Odoo/filestore
+      - odoo-sessions:/opt/odoo/.local/share/Odoo/sessions
     restart: always
-    command: ["python", "odoo/odoo-bin", "-c", "odoo.conf"]
+    command: ["python", "odoo/odoo-bin", "-c", "odoo.conf", "-i", "base", "--dev=all"]
+    environment:
+      - DEV_MODE=1
 
 volumes:
   odoo-db-data:
+  odoo-filestore:
+  odoo-sessions:
