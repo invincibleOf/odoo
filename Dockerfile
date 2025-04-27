@@ -24,8 +24,21 @@ RUN apt-get update && apt-get install -y \
     zlib1g-dev \
     curl \
     sudo \
+    # Dependencias para wkhtmltopdf
+    xfonts-75dpi \
+    xfonts-base \
+    fontconfig \
+    libx11-6 \
+    libxext6 \
+    libxrender1 \
+    xfonts-encodings \
+    # Instala wkhtmltopdf directamente desde los repositorios
+    wkhtmltopdf \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/*
+
+# Verifica la instalación de wkhtmltopdf
+RUN wkhtmltopdf --version
 
 # Crea el usuario odoo
 RUN useradd -m -d /opt/odoo -U -r -s /bin/bash odoo
