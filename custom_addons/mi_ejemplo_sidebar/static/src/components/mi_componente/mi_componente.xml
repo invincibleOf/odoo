@@ -7,9 +7,9 @@
             <div class="mi-componente-sidebar h-100">
                 <Sidebar 
                     items="state.sidebarItems" 
-                    onItemClick="sidebarCallbacks.onItemClick" 
+                    onItemClick="procesarItemClick.bind(this)" 
                     title="'Mi Panel'"
-                    activeItemId="state.selectedItem ? state.selectedItem.id : undefined"
+                    activeItemId="state.selectedItemId"
                 />
             </div>
             
@@ -23,24 +23,24 @@
                         <p class="lead"><t t-esc="state.contentText"/></p>
                         
                         <!-- Información del elemento seleccionado -->
-                        <div t-if="state.selectedItem" class="mt-4 p-3 bg-light rounded">
+                        <div t-if="selectedItem" class="mt-4 p-3 bg-light rounded">
                             <h4>Detalles del elemento seleccionado:</h4>
                             <ul class="list-group mt-2">
                                 <li class="list-group-item">
-                                    <strong>ID:</strong> <span t-esc="state.selectedItem.id"/>
+                                    <strong>ID:</strong> <span t-esc="selectedItem.id"/>
                                 </li>
                                 <li class="list-group-item">
-                                    <strong>Nombre:</strong> <span t-esc="state.selectedItem.name"/>
+                                    <strong>Nombre:</strong> <span t-esc="selectedItem.name"/>
                                 </li>
                                 <li class="list-group-item">
-                                    <strong>Icono:</strong> <i t-if="state.selectedItem.icon" t-attf-class="fa {{state.selectedItem.icon}} me-2"></i>
-                                    <span t-esc="state.selectedItem.icon"/>
+                                    <strong>Icono:</strong> <i t-if="selectedItem.icon" t-attf-class="fa {{selectedItem.icon}} me-2"></i>
+                                    <span t-esc="selectedItem.icon"/>
                                 </li>
-                                <li t-if="state.selectedItem.action_id" class="list-group-item">
-                                    <strong>Acción:</strong> <span t-esc="state.selectedItem.action_id"/>
+                                <li t-if="selectedItem.action_id" class="list-group-item">
+                                    <strong>Acción:</strong> <span t-esc="selectedItem.action_id"/>
                                 </li>
-                                <li t-if="state.selectedItem.url" class="list-group-item">
-                                    <strong>URL:</strong> <a t-att-href="state.selectedItem.url" target="_blank" t-esc="state.selectedItem.url"/>
+                                <li t-if="selectedItem.url" class="list-group-item">
+                                    <strong>URL:</strong> <a t-att-href="selectedItem.url" target="_blank" t-esc="selectedItem.url"/>
                                 </li>
                             </ul>
                         </div>
