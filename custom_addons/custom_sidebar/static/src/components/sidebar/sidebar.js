@@ -57,7 +57,7 @@ export class Sidebar extends Component {
         return (this.props.activeItemId !== undefined) 
             ? this.props.activeItemId === itemId
             : this.state.activeItemId === itemId;
-    }
+            }
     
     // Alterna el modo compacto
     toggleCompact() {

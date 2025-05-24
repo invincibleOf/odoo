@@ -19,12 +19,10 @@ para adaptarlo a las necesidades específicas de Tecno Parts.
     'version': '0.1',
 
     # any module necessary for this one to work correctly
-    'depends': ['base', 'stock', 'web', 'muk_web_theme', 'custom_sidebar'],
+    'depends': ['base', 'stock', 'web', 'custom_sidebar'],
 
     # always loaded
     'data': [
-        # Comentar o eliminar esta línea, ya que no estamos creando nuevos modelos
-        # 'security/ir.model.access.csv',
         'views/views.xml',
         'views/menu_views.xml',
         'views/inventory_view.xml',
@@ -38,18 +36,18 @@ para adaptarlo a las necesidades específicas de Tecno Parts.
     
     'assets': {
         'web.assets_backend': [
-            # Hojas de estilo
-            'custom_inventory/static/src/views/inventory_view/inventory_view.scss',
-            
-            # Script de depuración primero
+            # Script de entrada primero
             'custom_inventory/static/src/js/custom_inventory.js',
             
             # Componente principal
             'custom_inventory/static/src/views/inventory_view/inventory_view.js',
             'custom_inventory/static/src/views/inventory_view/inventory_view.xml',
             
-            # Registro de la acción del cliente al final
+            # Registro de la acción del cliente
             'custom_inventory/static/src/views/inventory_view/inventory_view_registry.js',
+            
+            # Hojas de estilo al final
+            'custom_inventory/static/src/views/inventory_view/inventory_view.scss',
         ],
     },
     'application': True,

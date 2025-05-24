@@ -73,7 +73,7 @@ class SidebarView extends Component {
             console.log("[DEBUG] Elementos recibidos del servidor:", items);
             
             if (items && items.length) {
-                this.state.sidebarItems = items;
+            this.state.sidebarItems = items;
             }
             
             this.state.loading = false;

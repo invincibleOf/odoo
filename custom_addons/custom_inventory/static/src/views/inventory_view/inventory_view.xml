@@ -14,16 +14,38 @@
                 <div class="o_sidebar_container h-100">
                     <Sidebar 
                         items="state.sidebarItems" 
-                        onItemClick="(item) => this.handleSidebarItemClick(item)" 
+                        onItemClick="handleSidebarItemClick.bind(this)" 
                         title="'Tecno Inventario'"
+                        activeItemId="state.selectedItemId"
                     />
                 </div>
                 
                 <!-- Área de contenido principal -->
                 <div class="flex-grow-1 p-3 bg-light overflow-auto">
                     <div class="alert alert-info">
-                        <p>Interfaz de Inventario Personalizada</p>
-                        <p t-if="state.activeItem">Sección seleccionada: <b t-esc="state.activeItem.name"/></p>
+                        <h4><i class="fa fa-info-circle me-2"></i>Interfaz de Inventario Personalizada</h4>
+                        <p t-if="selectedItem">
+                            Sección seleccionada: <strong t-esc="selectedItem.name"/>
+                        </p>
+                        <p t-else="">
+                            Selecciona una opción del sidebar para comenzar
+                        </p>
+                        
+                        <!-- Información adicional del elemento seleccionado -->
+                        <div t-if="selectedItem" class="mt-3 p-3 bg-white rounded border">
+                            <h5>Detalles de la sección:</h5>
+                            <ul class="list-unstyled mb-0">
+                                <li><strong>ID:</strong> <span t-esc="selectedItem.id"/></li>
+                                <li><strong>Nombre:</strong> <span t-esc="selectedItem.name"/></li>
+                                <li t-if="selectedItem.icon">
+                                    <strong>Icono:</strong> <i t-attf-class="fa {{selectedItem.icon}} me-2"></i>
+                                    <span t-esc="selectedItem.icon"/>
+                                </li>
+                                <li t-if="selectedItem.action_id">
+                                    <strong>Acción:</strong> <span t-esc="selectedItem.action_id"/>
+                                </li>
+                            </ul>
+                        </div>
                     </div>
                 </div>
             </div>
