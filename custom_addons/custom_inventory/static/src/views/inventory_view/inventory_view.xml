@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates xml:space="preserve">
+    <t t-name="custom_inventory.InventoryView">
+        <!-- Contenedor principal con altura completa -->
+        <div class="o_inventory_view h-100 d-flex flex-column">
+            <!-- Cabecera simple -->
+            <div class="p-3 bg-white border-bottom">
+                <h3>Tecno Inventario</h3>
+            </div>
+            
+            <!-- Contenido con Sidebar -->
+            <div class="d-flex flex-grow-1 overflow-hidden">
+                <!-- Contenedor del sidebar -->
+                <div class="o_sidebar_container h-100">
+                    <Sidebar 
+                        items="state.sidebarItems" 
+                        onItemClick="(item) => this.handleSidebarItemClick(item)" 
+                        title="'Tecno Inventario'"
+                    />
+                </div>
+                
+                <!-- Área de contenido principal -->
+                <div class="flex-grow-1 p-3 bg-light overflow-auto">
+                    <div class="alert alert-info">
+                        <p>Interfaz de Inventario Personalizada</p>
+                        <p t-if="state.activeItem">Sección seleccionada: <b t-esc="state.activeItem.name"/></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

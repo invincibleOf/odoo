@@ -1,0 +1,71 @@
+// Estilos simplificados para mayor compatibilidad con Odoo 18
+.sidebar {
+    width: 240px;
+    min-width: 240px;
+    background-color: #ffffff;
+    border-right: 1px solid #e2e8f0;
+    height: 100%;
+    overflow-y: auto;
+    
+    &.sidebar-compact {
+        width: 60px;
+        min-width: 60px;
+        
+        .sidebar-category-title span,
+        button span {
+            display: none;
+        }
+        
+        button i {
+            margin-right: 0 !important;
+        }
+    }
+    
+    .sidebar-category {
+        margin-bottom: 1rem;
+        
+        .sidebar-category-title {
+            color: #6b7280;
+            font-size: 0.875rem;
+            padding: 0.5rem 1rem;
+        }
+        
+        .sidebar-items {
+            button {
+                text-align: left;
+                padding: 0.5rem 1rem;
+                margin-bottom: 0.25rem;
+                border-radius: 0.25rem;
+                width: 100%;
+                transition: all 0.2s;
+                
+                &:hover {
+                    background-color: #f3f4f6;
+                }
+                
+                &.btn-primary {
+                    background-color: var(--o-primary-btn-bg, #7C7BAD);
+                    border-color: var(--o-primary-btn-bg, #7C7BAD);
+                    
+                    &:hover {
+                        background-color: var(--o-primary-btn-hover-bg, #6b6a97);
+                        border-color: var(--o-primary-btn-hover-bg, #6b6a97);
+                    }
+                }
+                
+                i {
+                    width: 20px;
+                    text-align: center;
+                    margin-right: 0.5rem;
+                }
+            }
+        }
+    }
+}
+
+// Contenedor principal para adaptarse al sidebar
+.o_inventory_view {
+    .sidebar-container {
+        border-right: 1px solid #e2e8f0;
+    }
+}

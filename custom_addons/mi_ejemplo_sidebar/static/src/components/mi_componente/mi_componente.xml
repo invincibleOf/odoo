@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates xml:space="preserve">
+    <t t-name="mi_ejemplo_sidebar.MiComponente">
+        <!-- Layout principal con sidebar y contenido -->
+        <div class="mi-componente d-flex h-100">
+            <!-- Sidebar a la izquierda -->
+            <div class="mi-componente-sidebar h-100">
+                <Sidebar 
+                    items="state.sidebarItems" 
+                    onItemClick="sidebarCallbacks.onItemClick" 
+                    title="'Mi Panel'"
+                    activeItemId="state.selectedItem ? state.selectedItem.id : undefined"
+                />
+            </div>
+            
+            <!-- Contenido principal a la derecha -->
+            <div class="mi-componente-content flex-grow-1 p-4">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-primary text-white">
+                        <h3 class="mb-0"><t t-esc="state.contentTitle"/></h3>
+                    </div>
+                    <div class="card-body">
+                        <p class="lead"><t t-esc="state.contentText"/></p>
+                        
+                        <!-- Información del elemento seleccionado -->
+                        <div t-if="state.selectedItem" class="mt-4 p-3 bg-light rounded">
+                            <h4>Detalles del elemento seleccionado:</h4>
+                            <ul class="list-group mt-2">
+                                <li class="list-group-item">
+                                    <strong>ID:</strong> <span t-esc="state.selectedItem.id"/>
+                                </li>
+                                <li class="list-group-item">
+                                    <strong>Nombre:</strong> <span t-esc="state.selectedItem.name"/>
+                                </li>
+                                <li class="list-group-item">
+                                    <strong>Icono:</strong> <i t-if="state.selectedItem.icon" t-attf-class="fa {{state.selectedItem.icon}} me-2"></i>
+                                    <span t-esc="state.selectedItem.icon"/>
+                                </li>
+                                <li t-if="state.selectedItem.action_id" class="list-group-item">
+                                    <strong>Acción:</strong> <span t-esc="state.selectedItem.action_id"/>
+                                </li>
+                                <li t-if="state.selectedItem.url" class="list-group-item">
+                                    <strong>URL:</strong> <a t-att-href="state.selectedItem.url" target="_blank" t-esc="state.selectedItem.url"/>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates> 

@@ -1,0 +1,132 @@
+.o_inventory_view {
+    width: 100%;
+    height: 100%;
+    background-color: #ffffff;
+    
+    // Contenedor principal para adaptarse al sidebar
+    .o_sidebar_container {
+        height: 100%;
+        // Asegurar que tenga ancho y se muestre correctamente
+        width: auto;
+        display: block;
+        z-index: 10;
+        position: relative;
+    }
+    
+    // Cuando el sidebar está en modo normal (no compacto)
+    .o_sidebar:not(.o_sidebar_compact) + .flex-grow-1 {
+        margin-left: 240px;
+        transition: margin-left 0.3s ease;
+    }
+    
+    // Cuando el sidebar está en modo compacto
+    .o_sidebar.o_sidebar_compact + .flex-grow-1 {
+        margin-left: 48px;
+        transition: margin-left 0.3s ease;
+    }
+    
+    .o_inventory_content {
+        flex: 1;
+        position: relative;
+        transition: all 0.3s ease;
+        background-color: white;
+        
+        .o-inventory-view-container {
+            position: relative;
+        }
+        
+        .o-inventory-view-iframe {
+            border: none;
+            width: 100%;
+            height: 100%;
+            background-color: white;
+        }
+        
+        .o-inventory-view-loader {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(255, 255, 255, 0.8);
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            
+            i.fa-spin {
+                color: var(--primary, #7C7BAD);
+            }
+            
+            p {
+                margin-top: 1rem;
+                font-weight: 500;
+            }
+        }
+    }
+    
+    // Mensaje de error
+    .o_inventory_error_message {
+        z-index: 200;
+        max-width: 400px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+}
+
+// Media queries para dispositivos móviles
+@media (max-width: 768px) {
+    .o_inventory_view {
+        .o_sidebar {
+            position: absolute;
+            height: 100%;
+            z-index: 1000;
+            
+            &:not(.o_sidebar_compact) {
+                box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+            }
+        }
+    }
+}
+
+// Ajuste para ocultar elementos duplicados cuando se carga una acción
+.o_action_manager {
+    .o_action .o_inventory_view + .o_action {
+        margin-left: 220px; // Ancho del sidebar
+    }
+}
+
+// Ajuste de temas oscuros
+body.dark-mode .o-tecno-sidebar {
+    background-color: $o-gray-900;
+    border-color: $o-gray-800;
+    
+    .o-tecno-sidebar-header {
+        background-color: rgba(51, 51, 51, 0.9);
+    }
+    
+    .o-tecno-sidebar-item {
+        color: $o-gray-200;
+        
+        &:hover {
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+        
+        &.active {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+    }
+}
+
+// Ajustes para modo oscuro
+body.dark-mode .o_inventory_view {
+    background-color: #212529;
+    color: #e9ecef;
+    
+    .alert-info {
+        background-color: #343a40;
+        border-color: #495057;
+        color: #e9ecef;
+    }
+} 

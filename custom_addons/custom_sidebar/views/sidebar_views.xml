@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Vista de árbol para elementos del sidebar -->
+    <record id="view_custom_sidebar_item_tree" model="ir.ui.view">
+        <field name="name">custom.sidebar.item.tree</field>
+        <field name="model">custom.sidebar.item</field>
+        <field name="arch" type="xml">
+            <list string="Elementos del Sidebar">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="icon"/>
+                <field name="is_category"/>
+                <field name="parent_id"/>
+                <field name="action_id"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Vista de formulario para elementos del sidebar -->
+    <record id="view_custom_sidebar_item_form" model="ir.ui.view">
+        <field name="name">custom.sidebar.item.form</field>
+        <field name="model">custom.sidebar.item</field>
+        <field name="arch" type="xml">
+            <form string="Elemento del Sidebar">
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="toggle_active" type="object" class="oe_stat_button" icon="fa-archive">
+                            <field name="active" widget="boolean_button" options='{"terminology": "archive"}'/>
+                        </button>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="icon" placeholder="fa-home"/>
+                            <field name="sequence"/>
+                            <field name="is_category"/>
+                            <field name="parent_id" invisible="is_category" required="not is_category"/>
+                        </group>
+                        <group>
+                            <field name="action_id" invisible="is_category"/>
+                            <field name="url" invisible="is_category"/>
+                        </group>
+                    </group>
+                    <notebook invisible="not is_category">
+                        <page string="Elementos Hijos" invisible="not is_category">
+                            <field name="child_ids" nolabel="1">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="name"/>
+                                    <field name="icon"/>
+                                    <field name="action_id"/>
+                                    <field name="url"/>
+                                    <field name="active"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                    <notebook>
+                        <page string="Seguridad">
+                            <group>
+                                <field name="user_ids" widget="many2many_tags"/>
+                                <field name="group_ids" widget="many2many_tags"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Vista de búsqueda para elementos del sidebar -->
+    <record id="view_custom_sidebar_item_search" model="ir.ui.view">
+        <field name="name">custom.sidebar.item.search</field>
+        <field name="model">custom.sidebar.item</field>
+        <field name="arch" type="xml">
+            <search string="Buscar Elementos del Sidebar">
+                <field name="name"/>
+                <field name="parent_id"/>
+                <field name="action_id"/>
+                <filter string="Categorías" name="categories" domain="[('is_category', '=', True)]"/>
+                <filter string="Elementos" name="items" domain="[('is_category', '=', False)]"/>
+                <filter string="Archivados" name="inactive" domain="[('active', '=', False)]"/>
+                <group expand="0" string="Agrupar por">
+                    <filter string="Categoría" name="groupby_parent" domain="[]" context="{'group_by': 'parent_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Acción de ventana para elementos del sidebar -->
+    <record id="action_custom_sidebar_items" model="ir.actions.act_window">
+        <field name="name">Elementos del Sidebar</field>
+        <field name="res_model">custom.sidebar.item</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_custom_sidebar_item_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Crea tu primer elemento del sidebar
+            </p>
+            <p>
+                Los elementos pueden ser categorías o elementos individuales.
+            </p>
+        </field>
+    </record>
+
+    <!-- Acción del cliente para la vista con sidebar -->
+    <record id="action_custom_sidebar_view" model="ir.actions.client">
+        <field name="name">Vista con Sidebar</field>
+        <field name="tag">custom_sidebar.sidebar_view</field>
+    </record>
+    
+    <!-- Datos de demostración para el sidebar -->
+    <record id="demo_sidebar_category_dashboard" model="custom.sidebar.item">
+        <field name="name">Dashboard</field>
+        <field name="icon">fa-tachometer-alt</field>
+        <field name="is_category">True</field>
+        <field name="sequence">10</field>
+    </record>
+    
+    <record id="demo_sidebar_item_overview" model="custom.sidebar.item">
+        <field name="name">Vista General</field>
+        <field name="icon">fa-home</field>
+        <field name="parent_id" ref="demo_sidebar_category_dashboard"/>
+        <field name="sequence">10</field>
+    </record>
+    
+    <record id="demo_sidebar_item_statistics" model="custom.sidebar.item">
+        <field name="name">Estadísticas</field>
+        <field name="icon">fa-chart-bar</field>
+        <field name="parent_id" ref="demo_sidebar_category_dashboard"/>
+        <field name="sequence">20</field>
+    </record>
+    
+    <record id="demo_sidebar_category_settings" model="custom.sidebar.item">
+        <field name="name">Configuración</field>
+        <field name="icon">fa-cogs</field>
+        <field name="is_category">True</field>
+        <field name="sequence">20</field>
+    </record>
+    
+    <record id="demo_sidebar_item_users" model="custom.sidebar.item">
+        <field name="name">Usuarios</field>
+        <field name="icon">fa-users</field>
+        <field name="parent_id" ref="demo_sidebar_category_settings"/>
+        <field name="sequence">10</field>
+    </record>
+    
+    <record id="demo_sidebar_item_preferences" model="custom.sidebar.item">
+        <field name="name">Preferencias</field>
+        <field name="icon">fa-sliders-h</field>
+        <field name="parent_id" ref="demo_sidebar_category_settings"/>
+        <field name="sequence">20</field>
+    </record>
+    
+    <record id="demo_sidebar_item_help" model="custom.sidebar.item">
+        <field name="name">Ayuda</field>
+        <field name="icon">fa-question-circle</field>
+        <field name="url">https://www.odoo.com/documentation/17.0/</field>
+        <field name="sequence">30</field>
+    </record>
+</odoo> 

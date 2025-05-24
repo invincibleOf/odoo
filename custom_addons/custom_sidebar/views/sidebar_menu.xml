@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Menú raíz -->
+    <menuitem id="menu_custom_sidebar_root"
+              name="Sidebar"
+              sequence="200"
+              web_icon="custom_sidebar,static/description/icon.png"/>
+
+    <!-- Menú para la gestión de elementos del sidebar -->
+    <menuitem id="menu_custom_sidebar_items"
+              name="Elementos del Sidebar"
+              parent="menu_custom_sidebar_root"
+              action="action_custom_sidebar_items"
+              sequence="10"/>
+
+    <!-- Menú para acceder a la vista con sidebar -->
+    <menuitem id="menu_custom_sidebar_view"
+              name="Vista con Sidebar"
+              parent="menu_custom_sidebar_root"
+              action="action_custom_sidebar_view"
+              sequence="20"/>
+</odoo> 
