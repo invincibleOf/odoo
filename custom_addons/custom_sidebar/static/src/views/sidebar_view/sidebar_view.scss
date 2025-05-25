@@ -1,0 +1,41 @@
+.o_sidebar_view {
+    background-color: var(--o-gray-100, #f8f9fa);
+    height: 100%; /* Asegurar que ocupa toda la altura disponible */
+    
+    .o_sidebar_container {
+        height: 100%;
+        overflow: hidden;
+        /* Asegurar que el sidebar siempre es visible */
+        min-width: 240px;
+        display: block !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+    }
+    
+    .o_sidebar_view_content {
+        background-color: white;
+        overflow: auto;
+        height: 100%; /* Asegurar que ocupa toda la altura disponible */
+    }
+    
+    .o_sidebar_view_item_content {
+        margin-bottom: 15px;
+    }
+}
+
+/* Asegurar que el componente Sidebar sea visible */
+.o_sidebar {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+// Soporte para tema oscuro
+body.dark-mode .o_sidebar_view {
+    background-color: var(--o-gray-900, #212529);
+    
+    .o_sidebar_view_content {
+        background-color: var(--o-gray-800, #343a40);
+        color: var(--o-gray-200, #e9ecef);
+    }
+} 

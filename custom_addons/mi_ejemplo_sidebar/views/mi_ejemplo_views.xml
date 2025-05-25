@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Vista de formulario -->
+    <record id="view_mi_ejemplo_form" model="ir.ui.view">
+        <field name="name">mi.ejemplo.form</field>
+        <field name="model">mi.ejemplo</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_confirm" string="Confirmar" type="object" class="oe_highlight" 
+                            invisible="state != 'draft'"/>
+                    <button name="action_done" string="Marcar como realizado" type="object" class="oe_highlight" 
+                            invisible="state != 'confirmed'"/>
+                    <button name="action_draft" string="Volver a borrador" type="object" 
+                            invisible="state == 'draft'"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="date"/>
+                        <field name="description"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Vista de lista (antes tree) -->
+    <record id="view_mi_ejemplo_list" model="ir.ui.view">
+        <field name="name">mi.ejemplo.list</field>
+        <field name="model">mi.ejemplo</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="date"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Acción para abrir la lista -->
+    <record id="action_mi_ejemplo" model="ir.actions.act_window">
+        <field name="name">Mis ejemplos</field>
+        <field name="res_model">mi.ejemplo</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Acción del cliente para nuestro componente con sidebar -->
+    <record id="action_mi_ejemplo_con_sidebar" model="ir.actions.client">
+        <field name="name">Mi Ejemplo con Sidebar</field>
+        <field name="tag">mi_ejemplo_sidebar.mi_componente</field>
+    </record>
+
+    <!-- Menú principal -->
+    <menuitem id="menu_mi_ejemplo_root"
+              name="Mi Ejemplo"
+              sequence="100"
+              web_icon="mi_ejemplo_sidebar,static/description/icon.png"/>
+
+    <!-- Submenú para la vista normal -->
+    <menuitem id="menu_mi_ejemplo"
+              name="Registros"
+              parent="menu_mi_ejemplo_root"
+              action="action_mi_ejemplo"
+              sequence="10"/>
+
+    <!-- Submenú para nuestra vista con sidebar -->
+    <menuitem id="menu_mi_ejemplo_con_sidebar"
+              name="Vista con Sidebar"
+              parent="menu_mi_ejemplo_root"
+              action="action_mi_ejemplo_con_sidebar"
+              sequence="20"/>
+</odoo> 

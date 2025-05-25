@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates xml:space="preserve">
+    <t t-name="custom_sidebar.Sidebar">
+        <!-- Sidebar principal con clase condicional para modo compacto -->
+        <div class="o_sidebar h-100" t-att-class="{'o_sidebar_compact': state.compact}">
+            <!-- Cabecera del sidebar con botón de toggle -->
+            <div class="o_sidebar_header d-flex align-items-center justify-content-between px-3 py-2 border-bottom">
+                <h6 class="m-0" t-if="!state.compact"><t t-esc="props.title"/></h6>
+                <button class="btn btn-sm btn-light o_sidebar_toggle" t-on-click="() => this.toggleCompact()" title="Expandir/Contraer">
+                    <i t-if="state.compact" class="fa fa-angle-right"></i>
+                    <i t-else="" class="fa fa-angle-left"></i>
+                </button>
+            </div>
+            
+            <!-- Contenido del sidebar: elementos y categorías -->
+            <div class="o_sidebar_content overflow-auto">
+                <div t-foreach="props.items" t-as="item" t-key="item.id" 
+                     class="o_sidebar_item_container">
+                    <!-- Elemento de tipo categoría con hijos -->
+                    <t t-if="isCategory(item)">
+                        <div class="o_sidebar_category px-3 py-2 text-muted fs-6">
+                            <i t-if="item.icon" t-attf-class="fa {{item.icon}} me-2"></i>
+                            <span t-if="!state.compact" t-esc="item.name"></span>
+                        </div>
+                        <!-- Subelementos de la categoría -->
+                        <div class="o_sidebar_category_items">
+                            <div t-foreach="item.children" t-as="child" t-key="child.id" 
+                                 class="o_sidebar_category_item">
+                                <button class="btn w-100 text-start ps-4 py-2 o_sidebar_button" 
+                                        t-att-class="isItemActive(child.id) ? 'active' : ''"
+                                        t-on-click="(ev) => this.onItemClicked(child, ev)"
+                                        t-att-title="child.name">
+                                    <i t-if="child.icon" t-attf-class="fa {{child.icon}} me-2"></i>
+                                    <span t-if="!state.compact" t-esc="child.name"></span>
+                                </button>
+                            </div>
+                        </div>
+                    </t>
+                    
+                    <!-- Elemento normal (sin hijos) -->
+                    <t t-else="">
+                        <button class="btn w-100 text-start px-3 py-2 o_sidebar_button" 
+                                t-att-class="isItemActive(item.id) ? 'active' : ''"
+                                t-on-click="(ev) => this.onItemClicked(item, ev)"
+                                t-att-title="item.name">
+                            <i t-if="item.icon" t-attf-class="fa {{item.icon}} me-2"></i>
+                            <span t-if="!state.compact" t-esc="item.name"></span>
+                        </button>
+                    </t>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates> 

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Vista personalizada para quants -->
+    <record id="custom_inventory_quant_tree_view" model="ir.ui.view">
+        <field name="name">custom.inventory.quant.tree</field>
+        <field name="model">stock.quant</field>
+        <field name="type">list</field>
+        <field name="arch" type="xml">
+            <list string="Existencias Tecno" decoration-danger="quantity &lt; 0">
+                <field name="product_id"/>
+                <field name="location_id"/>
+                <field name="lot_id" groups="stock.group_production_lot"/>
+                <field name="package_id" groups="stock.group_tracking_lot"/>
+                <field name="quantity"/>
+                <field name="reserved_quantity"/>
+                <field name="product_uom_id" groups="uom.group_uom"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+    
+    <!-- Acción personalizada que usa nuestra vista -->
+    <record id="action_custom_inventory_quants" model="ir.actions.act_window">
+        <field name="name">Existencias Tecno</field>
+        <field name="res_model">stock.quant</field>
+        <field name="view_mode">list,form,pivot,graph</field>
+        <field name="view_id" ref="custom_inventory_quant_tree_view"/>
+        <field name="context">{'search_default_productgroup': 1, 'search_default_internal_loc': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No hay existencias registradas
+            </p>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates xml:space="preserve">
+    <t t-name="custom_inventory.Sidebar">
+        <!-- Sidebar simplificado -->
+        <div class="sidebar p-2 h-100">
+            <!-- Cabecera -->
+            <div class="d-flex align-items-center justify-content-between mb-3">
+                <h5 class="m-0">Menú</h5>
+                <button class="btn btn-sm btn-light" t-on-click="toggleCompact">
+                    <i class="fa fa-bars"></i>
+                </button>
+            </div>
+            
+            <!-- Items directos sin categorías para mayor simplicidad -->
+            <div class="sidebar-items">
+                <div t-foreach="props.items" t-as="item" t-key="item.id" class="mb-2">
+                    <button class="btn w-100 text-start" 
+                            t-att-class="isItemActive(item.id) ? 'btn-primary text-white' : 'btn-light'"
+                            t-on-click="handleItemClick(item, $event)">
+                        <i t-if="item.icon" t-attf-class="fa {{item.icon}} me-2"></i>
+                        <span t-esc="item.name"/>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

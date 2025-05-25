@@ -1,0 +1,31 @@
+.mi-componente {
+    height: 100%;
+    overflow: hidden;
+    background-color: #f8f9fa;
+    
+    .mi-componente-sidebar {
+        /* Ancho fijo para el sidebar */
+        min-width: 250px;
+        transition: min-width 0.3s ease;
+        
+        &.compact {
+            min-width: 60px;
+        }
+    }
+    
+    .mi-componente-content {
+        /* Resto del espacio para el contenido */
+        overflow-y: auto;
+        padding: 1.5rem;
+    }
+    
+    .card {
+        border-radius: 8px;
+        border: none;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        
+        .card-header {
+            border-radius: 8px 8px 0 0;
+        }
+    }
+} 

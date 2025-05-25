@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates xml:space="preserve">
+    <t t-name="custom_sidebar.SidebarView">
+        <!-- Layout principal dividido en dos secciones: sidebar y contenido -->
+        <div class="o_sidebar_view d-flex h-100">
+            <!-- Sidebar a la izquierda -->
+            <div class="o_sidebar_container">
+                <Sidebar 
+                    items="state.sidebarItems" 
+                    onItemClick="handleItemClick.bind(this)" 
+                    title="'Panel de Control'"
+                    activeItemId="state.selectedItemId"
+                />
+            </div>
+            
+            <!-- Contenido principal a la derecha -->
+            <div class="o_sidebar_view_content flex-grow-1 p-3">
+                <!-- Mensaje de carga -->
+                <div t-if="state.loading" class="alert alert-info">
+                    <i class="fa fa-spinner fa-spin me-2"></i>
+                    <span>Cargando elementos del sidebar...</span>
+                </div>
+                
+                <!-- Mensaje de error -->
+                <div t-if="state.error" class="alert alert-danger">
+                    <i class="fa fa-exclamation-triangle me-2"></i>
+                    <span t-esc="state.error"/>
+                </div>
+                
+                <!-- Contenido cuando no hay elementos seleccionados -->
+                <div t-if="!state.loading &amp;&amp; !state.error &amp;&amp; !selectedItem" class="alert alert-info">
+                    <p class="mb-0">Selecciona un elemento del sidebar para ver su contenido.</p>
+                </div>
+                
+                <!-- Contenido cuando hay un elemento seleccionado -->
+                <div t-if="selectedItem" class="o_sidebar_view_item_content">
+                    <div class="alert alert-success">
+                        <h4 class="alert-heading">
+                            <i t-if="selectedItem.icon" t-attf-class="fa {{selectedItem.icon}} me-2"></i>
+                            <span t-esc="selectedItem.name"/>
+                        </h4>
+                        <p>Has seleccionado un elemento del sidebar. Su contenido se mostrará aquí o en otra vista según la configuración.</p>
+                        <hr/>
+                        <p class="mb-0">
+                            <span t-if="selectedItem.action_id">
+                                Acción asociada: <strong>ID <t t-esc="selectedItem.action_id"/></strong>
+                            </span>
+                            <span t-elif="selectedItem.url">
+                                URL asociada: <strong><t t-esc="selectedItem.url"/></strong>
+                            </span>
+                            <span t-else="">
+                                Este elemento no tiene una acción o URL asociada.
+                            </span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates> 

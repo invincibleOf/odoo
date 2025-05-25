@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Heredar la vista de formulario de ubicación -->
+        <record id="custom_view_location_form" model="ir.ui.view">
+            <field name="name">custom.stock.location.form</field>
+            <field name="model">stock.location</field>
+            <field name="inherit_id" ref="stock.view_location_form"/>
+            <field name="arch" type="xml">
+                <field name="name" position="after">
+                    <field name="custom_barcode"/>
+                    <field name="is_priority"/>
+                </field>
+                <xpath expr="//div[hasclass('oe_button_box')]" position="inside">
+                    <button name="action_generate_custom_barcode" 
+                            string="Generar Código de Barras" 
+                            type="object" 
+                            class="oe_stat_button" 
+                            icon="fa-barcode" 
+                            invisible="custom_barcode"/>
+                </xpath>
+            </field>
+        </record>
+        
+        <!-- Heredar la vista de árbol de ubicación -->
+        <record id="custom_view_location_tree" model="ir.ui.view">
+            <field name="name">custom.stock.location.tree</field>
+            <field name="model">stock.location</field>
+            <field name="inherit_id" ref="stock.view_location_tree2"/>
+            <field name="type">list</field>
+            <field name="arch" type="xml">
+                <field name="usage" position="after">
+                    <field name="is_priority"/>
+                    <field name="custom_barcode" optional="show"/>
+                </field>
+            </field>
+        </record>
+        
+        <!-- Acción personalizada para ubicaciones -->
+        <record id="action_custom_inventory_locations" model="ir.actions.act_window">
+            <field name="name">Ubicaciones Tecno</field>
+            <field name="res_model">stock.location</field>
+            <field name="view_mode">list,form</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Cree una nueva ubicación
+                </p>
+            </field>
+        </record>
+    </data>
+</odoo>
