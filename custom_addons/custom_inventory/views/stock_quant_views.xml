@@ -32,11 +32,4 @@
             </p>
         </field>
     </record>
-    
-    <!-- Menú que usa nuestra acción personalizada en lugar de la estándar -->
-    <menuitem id="menu_custom_inventory_quants"
-              name="Existencias Tecno"
-              parent="menu_custom_inventory_main"
-              action="action_custom_inventory_quants"
-              sequence="10"/>
 </odoo>

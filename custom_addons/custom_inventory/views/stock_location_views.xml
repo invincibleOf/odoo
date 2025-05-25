@@ -47,12 +47,5 @@
                 </p>
             </field>
         </record>
-        
-        <!-- Menú para ubicaciones -->
-        <menuitem id="menu_custom_inventory_locations"
-                  name="Ubicaciones Tecno"
-                  parent="menu_custom_inventory_main"
-                  action="action_custom_inventory_locations"
-                  sequence="20"/>
     </data>
 </odoo>
