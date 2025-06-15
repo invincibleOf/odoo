@@ -193,9 +193,14 @@
             </field>
         </record>
 
+        <!-- Sobrescribir la acción estándar de stock para que use solo lista -->
+        <record id="stock.product_template_action_product" model="ir.actions.act_window">
+            <field name="view_mode">list,form</field>
+        </record>
+
         <!-- Acción personalizada para mostrar solo vista de lista -->
         <record id="product_template_action_list_only" model="ir.actions.act_window">
-            <field name="name">Todos los Productos</field>
+            <field name="name">Productos Tecno Parts</field>
             <field name="res_model">product.template</field>
             <field name="view_mode">list,form</field>
             <field name="view_id" ref="product_template_tree_view_custom"/>
@@ -214,10 +219,10 @@
 
         <!-- Elemento de menú personalizado -->
         <menuitem id="menu_product_template_list_only"
-                  name="Todos los Productos"
+                  name="Productos Tecno Parts"
                   parent="stock.menu_stock_inventory_control"
                   action="product_template_action_list_only"
-                  sequence="1"/>
+                  sequence="0"/>
 
     </data>
 </odoo> 
