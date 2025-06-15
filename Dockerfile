@@ -24,6 +24,8 @@ RUN apt-get update && apt-get install -y \
     zlib1g-dev \
     curl \
     sudo \
+    # Cliente PostgreSQL para el script de inicialización
+    postgresql-client \
     # Dependencias para wkhtmltopdf
     xfonts-75dpi \
     xfonts-base \
@@ -50,10 +52,12 @@ WORKDIR /opt/odoo
 COPY ./odoo ./odoo
 COPY ./custom_addons ./custom_addons
 COPY ./odoo.conf ./odoo.conf
+COPY ./scripts ./scripts
 
 # Crea directorios necesarios y asigna permisos
 RUN mkdir -p /opt/odoo/.local/share/Odoo/filestore \
     && mkdir -p /opt/odoo/.local/share/Odoo/sessions \
+    && chmod +x ./scripts/init-odoo.sh \
     && chown -R odoo:odoo /opt/odoo
 
 # Instala las dependencias de Python
@@ -68,5 +72,5 @@ EXPOSE 8069
 # Cambia a usuario odoo
 USER odoo
 
-# Comando por defecto para iniciar Odoo
-CMD ["python", "odoo/odoo-bin", "-c", "odoo.conf"]
+# Comando por defecto para iniciar Odoo con el script de inicialización
+CMD ["./scripts/init-odoo.sh"]

@@ -29,10 +29,10 @@ services:
       - ./odoo:/opt/odoo/odoo
       - ./custom_addons:/opt/odoo/custom_addons
       - ./odoo.conf:/opt/odoo/odoo.conf
+      - ./scripts:/opt/odoo/scripts
       - odoo-filestore:/opt/odoo/.local/share/Odoo/filestore
       - odoo-sessions:/opt/odoo/.local/share/Odoo/sessions
     restart: always
-    command: ["python", "odoo/odoo-bin", "-c", "odoo.conf", "-i", "base", "--without-demo=all", "--dev=all"]
     environment:
       - DEV_MODE=1
 

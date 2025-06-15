@@ -19,19 +19,23 @@ para adaptarlo a las necesidades específicas de Tecno Parts.
     'version': '0.1',
 
     # any module necessary for this one to work correctly
-    'depends': ['base', 'stock', 'web', 'custom_sidebar'],
+    'depends': ['base', 'stock', 'web', 'custom_sidebar', 'product'],
 
     # always loaded
     'data': [
+        'security/ir.model.access.csv',
+        'data/product_categories.xml',
         'views/views.xml',
         'views/menu_views.xml',
         'views/inventory_view.xml',
         'views/stock_quant_views.xml',
         'views/stock_location_views.xml',
+        'views/product_template_views.xml',
     ],
     # only loaded in demonstration mode
     'demo': [
         'demo/demo.xml',
+        'demo/product_demo.xml',
     ],
     
     'assets': {
