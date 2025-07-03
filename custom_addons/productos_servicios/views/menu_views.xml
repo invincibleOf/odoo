@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Menú principal -->
+    <menuitem id="menu_productos_servicios_root" name="Productos y Servicios" sequence="100"/>
+
+    <!-- Submenú: Catálogo de productos (abre la lista estándar de productos) -->
+    <menuitem id="menu_productos_servicios_catalogo" name="Catálogo de productos"
+        parent="menu_productos_servicios_root"
+        action="product.product_template_action_all"
+        sequence="10"/>
+
+</odoo> 
