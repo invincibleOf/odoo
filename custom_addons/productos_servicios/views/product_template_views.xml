@@ -5,11 +5,9 @@
         <field name="model">product.template</field>
         <field name="inherit_id" ref="product.product_template_only_form_view"/>
         <field name="arch" type="xml">
+            <!-- Se recomienda usar la funcionalidad estándar de listas de precios de Odoo para gestionar precios por cliente, cantidad, etc. -->
             <xpath expr="//field[@name='list_price']" position="after">
                 <field name="stock_minimo"/>
-                <field name="precio_mayor"/>
-                <field name="precio_gran_mayor"/>
-                <field name="cantidad_gran_mayor"/>
             </xpath>
         </field>
     </record>
