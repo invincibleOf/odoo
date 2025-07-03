@@ -9,4 +9,9 @@
         action="product.product_template_action_all"
         sequence="10"/>
 
+    <!-- Submenú: Categorías de productos (abre la lista estándar de categorías) -->
+    <menuitem id="menu_productos_servicios_categorias" name="Categorías"
+        parent="menu_productos_servicios_root"
+        action="product.product_category_action_form"
+        sequence="20"/>
 </odoo> 
