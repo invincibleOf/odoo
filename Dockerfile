@@ -48,6 +48,15 @@ RUN useradd -m -d /opt/odoo -U -r -s /bin/bash odoo
 # Setea el directorio de trabajo
 WORKDIR /opt/odoo
 
+# Copia solo el requirements.txt para cachear mejor
+COPY ./odoo/requirements.txt ./requirements.txt
+
+# Instala dependencias de Python
+RUN pip install --upgrade pip && pip install -r requirements.txt
+
+# Instala inotify para el autoreload
+RUN pip install inotify
+
 # Copia todo el proyecto (core de Odoo y custom_addons)
 COPY ./odoo ./odoo
 COPY ./custom_addons ./custom_addons
@@ -59,12 +68,6 @@ RUN mkdir -p /opt/odoo/.local/share/Odoo/filestore \
     && mkdir -p /opt/odoo/.local/share/Odoo/sessions \
     && chmod +x ./scripts/init-odoo.sh \
     && chown -R odoo:odoo /opt/odoo
-
-# Instala las dependencias de Python
-RUN pip install --upgrade pip && pip install -r odoo/requirements.txt
-
-# Instala inotify para el autoreload
-RUN pip install inotify
 
 # Expone el puerto de Odoo
 EXPOSE 8069
