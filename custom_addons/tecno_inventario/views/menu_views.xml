@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Ocultar submenús estándar de Productos en Inventario -->
+    <menuitem id="menu_product_in_config_stock" active="False"/>
+    <menuitem id="menu_product_variant_config_stock" active="False"/>
+    <menuitem id="product_product_menu" active="False"/>
+    <menuitem id="stock.product_category_form_view" active="False"/>
+
+    <!-- Menú raíz personalizado y submenús -->
+    <menuitem id="menu_tecno_inventario_root" 
+    name="Inventario" 
+    sequence="100"
+    web_icon="tecno_inventario,static/description/icon.png"
+    groups="productos_servicios.group_tecno_admin"/>
+
+    <!-- Submenú Bodegas -->
+    <menuitem id="menu_tecno_inventario_almacenes" name="Bodegas" parent="menu_tecno_inventario_root"
+    action="stock.action_warehouse_form" sequence="10"
+    groups="productos_servicios.group_tecno_admin"/>
+
+    <!-- Submenú Traslados -->
+    <menuitem id="menu_tecno_inventario_traslados" name="Traslados" parent="menu_tecno_inventario_root"
+    sequence="20"
+    groups="productos_servicios.group_tecno_admin"/>
+
+    <menuitem id="menu_tecno_recepciones" name="Recepciones" parent="menu_tecno_inventario_traslados"
+    action="stock.method_action_picking_tree_incoming"
+    sequence="1"
+    groups="productos_servicios.group_tecno_admin"/>
+    <menuitem id="menu_tecno_entregas" name="Entregas" parent="menu_tecno_inventario_traslados"
+    action="stock.method_action_picking_tree_outgoing"
+    sequence="2"
+    groups="productos_servicios.group_tecno_admin"/>
+    <menuitem id="menu_tecno_internos" name="Internos" parent="menu_tecno_inventario_traslados"
+    action="stock.method_action_picking_tree_internal"
+    sequence="3"
+    groups="productos_servicios.group_tecno_admin"/>
+
+    <!-- Submenú Control de inventario -->
+    <menuitem id="menu_tecno_inventario_control_inventario" name="Control de inventario" parent="menu_tecno_inventario_root"
+    action="stock.action_view_inventory_tree"
+    sequence="30"
+    groups="productos_servicios.group_tecno_admin"/>
+
+    <!-- Submenú Kardex -->
+    <menuitem id="menu_tecno_inventario_kardex" name="Kardex" parent="menu_tecno_inventario_root"
+    action="stock.stock_move_line_action"
+    sequence="40"
+    groups="productos_servicios.group_tecno_admin"/>
+</odoo> 

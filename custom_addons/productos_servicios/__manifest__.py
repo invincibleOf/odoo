@@ -11,6 +11,8 @@
     'website': 'https://www.tecnoparts.com',
     'depends': ['base', 'product'],
     'data': [
+        'security/ir_groups.xml',
+        'security/ir.model.access.csv',
         'views/product_template_views.xml',
         'views/menu_views.xml',
     ],

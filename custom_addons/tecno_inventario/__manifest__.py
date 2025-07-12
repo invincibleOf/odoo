@@ -9,8 +9,9 @@
     """,
     'author': 'TecnoParts',
     'website': 'https://www.tecnoparts.com',
-    'depends': ['base', 'stock'],
+    'depends': ['base', 'stock', 'productos_servicios'],
     'data': [
+        'views/menu_views.xml',
         'views/almacen_views.xml',
         'security/ir.model.access.csv',
     ],
