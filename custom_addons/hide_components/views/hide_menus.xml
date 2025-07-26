@@ -3,7 +3,7 @@
     <menuitem id="stock.menu_stock_root" active="False"/>
     <menuitem id="sale.menu_sale_root" active="False"/>
     <menuitem id="sale.menu_sale_order_template_menu" active="False"/>
-    <menuitem id="sale.sale_menu_root" active="False"/>
+    <!-- <menuitem id="sale.sale_menu_root" active="False"/> -->
 
     <!-- Oculta submenús no deseados -->
     <menuitem id="stock.menu_product_variant_config_stock" active="False"/>
