@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Menú principal de Tecno Facturación -->
+    <menuitem id="menu_tecno_facturacion_root"
+                name="Facturación"
+                sequence="100"
+                web_icon="tecno_facturacion,static/description/icon.png"/>
+
+    <menuitem id="menu_tecno_facturacion_clients" name="Clientes" parent="menu_tecno_facturacion_root" sequence="10"/>
+    <menuitem id="menu_tecno_facturacion_clients_invoices" name="Facturas" parent="menu_tecno_facturacion_clients" action="account.action_move_out_invoice" sequence="1"/>
+    <menuitem id="menu_tecno_facturacion_clients_credit_notes" name="Notas de crédito" parent="menu_tecno_facturacion_clients" action="account.action_move_out_refund_type" sequence="2"/>
+    <menuitem id="menu_tecno_facturacion_clients_payments" name="Pagos" parent="menu_tecno_facturacion_clients" action="account.action_account_payments" sequence="3"/>
+    <menuitem id="menu_tecno_facturacion_clients_clients" name="Clientes" parent="menu_tecno_facturacion_clients" action="account.res_partner_action_customer" sequence="4"/>
+
+</odoo> 
