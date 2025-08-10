@@ -13,7 +13,6 @@ RUN apt-get update && apt-get install -y \
     libjpeg-dev \
     libffi-dev \
     libssl-dev \
-    libjpeg-dev \
     libjpeg62-turbo-dev \
     liblcms2-dev \
     libblas-dev \
