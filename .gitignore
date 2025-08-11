@@ -71,10 +71,6 @@ odoo-server.log
 .odoorc
 .odoorpc
 
-# Archivos de datos generados
-data/
-custom_addons/**/static/description/icon.png
-
 # Archivos de configuración específicos del sistema
 .directory
 Thumbs.db
