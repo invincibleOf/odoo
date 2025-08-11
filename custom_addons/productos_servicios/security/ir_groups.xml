@@ -1,6 +1,0 @@
-<odoo>
-    <record id="group_tecno_admin" model="res.groups">
-        <field name="name">Tecno Administrador</field>
-        <field name="category_id" ref="base.module_category_inventory"/>
-    </record>
-</odoo>
