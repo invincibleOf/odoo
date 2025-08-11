@@ -3,27 +3,23 @@
     <!-- Menú principal -->
     <menuitem id="menu_productos_servicios_root" name="Productos"
     sequence="100"
-    web_icon="productos_servicios,static/description/icon.png"
-    groups="productos_servicios.group_tecno_admin"/>
+    web_icon="productos_servicios,static/description/icon.png"/>
 
     <!-- Submenú: Catálogo de productos (abre la lista estándar de productos) -->
     <menuitem id="menu_productos_servicios_catalogo" name="Catálogo de productos"
         parent="menu_productos_servicios_root"
         action="product.product_template_action_all"
-        sequence="10"
-        groups="productos_servicios.group_tecno_admin"/>
+        sequence="10"/>
 
     <!-- Submenú: Categorías de productos (abre la lista estándar de categorías) -->
     <menuitem id="menu_productos_servicios_categorias" name="Categorías"
         parent="menu_productos_servicios_root"
         action="product.product_category_action_form"
-        sequence="20"
-        groups="productos_servicios.group_tecno_admin"/>
+        sequence="20"/>
 
     <!-- Submenú: Listas de precios (abre la gestión estándar de listas de precios) -->
     <menuitem id="menu_productos_servicios_pricelists" name="Listas de precios"
         parent="menu_productos_servicios_root"
         action="product.product_pricelist_action2"
-        sequence="30"
-        groups="productos_servicios.group_tecno_admin"/>
+        sequence="30"/>
 </odoo> 
