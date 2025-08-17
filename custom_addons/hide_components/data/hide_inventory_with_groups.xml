@@ -1,0 +1,28 @@
+<odoo>
+  <!-- Aplica el grupo al árbol de Inventario original -->
+  <record id="stock.menu_stock_root" model="ir.ui.menu">
+    <field name="groups_id" eval="[(6,0,[ref('hide_components.group_view_legacy_inventory')])]"/>
+  </record>
+
+  <!-- Algunos hijos comunes (añade todos los que cuelgan de Inventario) -->
+  <record id="stock.menu_stock_warehouse_mgmt" model="ir.ui.menu">
+    <field name="groups_id" eval="[(6,0,[ref('hide_components.group_view_legacy_inventory')])]"/>
+  </record>
+  <!-- Productos dentro de Inventario -->
+  <record id="stock.menu_stock_inventory_control" model="ir.ui.menu">
+    <field name="groups_id" eval="[(6,0,[ref('hide_components.group_view_legacy_inventory')])]"/>
+  </record>
+  <record id="stock.menu_stock_config_settings" model="ir.ui.menu">
+    <field name="groups_id" eval="[(6,0,[ref('hide_components.group_view_legacy_inventory')])]"/>
+  </record>
+  <record id="stock.menu_product_in_config_stock" model="ir.ui.menu">
+    <field name="groups_id" eval="[(6,0,[ref('hide_components.group_view_legacy_inventory')])]"/>
+  </record>
+  <record id="stock.product_product_menu" model="ir.ui.menu">
+    <field name="groups_id" eval="[(6,0,[ref('hide_components.group_view_legacy_inventory')])]"/>
+  </record>
+  <record id="stock.menu_product_variant_config_stock" model="ir.ui.menu">
+    <field name="groups_id" eval="[(6,0,[ref('hide_components.group_view_legacy_inventory')])]"/>
+  </record>
+  <!-- ...continúa con todos los submenús que quieras ocultar -->
+</odoo>

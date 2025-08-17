@@ -1,0 +1,15 @@
+<odoo>
+  <!-- Grupo que controla quién puede ver el Inventario original -->
+  <record id="group_view_legacy_inventory" model="res.groups">
+    <field name="name">TECNOPART: Ver Inventario Original</field>
+    <!-- Sin implicaciones por defecto; no otorga permisos extra -->
+    <!-- Opcional: categorízalo -->
+    <field name="category_id" ref="base.module_category_hidden"/>
+  </record>
+
+  <record id="group_view_legacy_packet_sniffer" model="res.groups">
+    <field name="name">TECNOPART: Ver rastreador de enlaces</field>
+    <!-- Opcional: categorízalo -->
+    <field name="category_id" ref="base.module_category_hidden"/>
+  </record>
+</odoo>

@@ -1,0 +1,24 @@
+<odoo>
+  <!-- Aplica el grupo al árbol de rastreador de paquetes -->
+  <record id="utm.menu_link_tracker_root" model="ir.ui.menu">
+    <field name="groups_id" eval="[(6,0,[ref('hide_components.group_view_legacy_packet_sniffer')])]"/>
+  </record>
+
+  <!-- Hijos comunes-->
+  <record id="utm.marketing_utm" model="ir.ui.menu">
+    <field name="groups_id" eval="[(6,0,[ref('hide_components.group_view_legacy_packet_sniffer')])]"/>
+  </record>
+
+  <record id="utm.menu_utm_campaign_act" model="ir.ui.menu">
+    <field name="groups_id" eval="[(6,0,[ref('hide_components.group_view_legacy_packet_sniffer')])]"/>
+  </record>
+
+  <record id="utm.menu_utm_medium" model="ir.ui.menu">
+    <field name="groups_id" eval="[(6,0,[ref('hide_components.group_view_legacy_packet_sniffer')])]"/>
+  </record>
+
+  <record id="utm.menu_utm_source" model="ir.ui.menu">
+    <field name="groups_id" eval="[(6,0,[ref('hide_components.group_view_legacy_packet_sniffer')])]"/>
+  </record>
+
+</odoo>
