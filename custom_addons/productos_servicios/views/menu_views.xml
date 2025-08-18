@@ -22,4 +22,10 @@
         parent="menu_productos_servicios_root"
         action="product.product_pricelist_action2"
         sequence="30"/>
+
+    <!-- Submenú: Etiquetas de productos -->
+    <menuitem id="menu_productos_servicios_etiquetas" name="Etiquetas"
+        parent="menu_productos_servicios_root"
+        action="product.product_tag_action"
+        sequence="40"/>
 </odoo> 
