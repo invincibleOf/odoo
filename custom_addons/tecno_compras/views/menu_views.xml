@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Menú principal de Tecno Compras -->
+    <menuitem id="menu_tecno_compras_root"
+                name="Compras"
+                sequence="100"
+                web_icon="tecno_compras,static/description/icon.png"/>
+
+    <menuitem id="menu_tecno_compras_orders" name="Ordenes" parent="menu_tecno_compras_root" sequence="10"/>
+    <menuitem id="menu_tecno_compras_quotes_requests" name="Solicitudes de cotización" parent="menu_tecno_compras_orders" action="purchase.purchase_rfq" sequence="1"/>
+    <menuitem id="menu_tecno_compras_purchase_orders" name="Ordenes de compra" parent="menu_tecno_compras_orders" action="purchase.purchase_form_action" sequence="2"/>
+    <menuitem id="menu_tecno_compras_suppliers" name="Proveedores" parent="menu_tecno_compras_orders" action="account.res_partner_action_supplier" sequence="3"/>
+
+    <menuitem id="menu_tecno_compras_reports" name="Reportes" parent="menu_tecno_compras_root" action="purchase.action_purchase_order_report_all" sequence="20"/>
+
+</odoo> 
