@@ -1,0 +1,27 @@
+<odoo>
+    <!-- Menu ventas -->
+  <record id="tecno_ventas.menu_tecno_ventas_root" model="ir.ui.menu">
+    <field name="groups_id" eval="[(6,0,[ref('hide_components.group_profile_tecno_admin')])]"/>
+  </record>
+
+    <!-- Menu productos -->
+  <record id="productos_servicios.menu_productos_servicios_root" model="ir.ui.menu">
+    <field name="groups_id" eval="[(6,0,[ref('hide_components.group_profile_tecno_admin')])]"/>
+  </record>
+
+    <!-- Menu inventario -->
+  <record id="tecno_inventario.menu_tecno_inventario_root" model="ir.ui.menu">
+    <field name="groups_id" eval="[(6,0,[ref('hide_components.group_profile_tecno_admin')])]"/>
+  </record>
+
+    <!-- Menu facturación -->
+  <record id="tecno_facturacion.menu_tecno_facturacion_root" model="ir.ui.menu">
+    <field name="groups_id" eval="[(6,0,[ref('hide_components.group_profile_tecno_admin')])]"/>
+  </record>
+
+    <!-- Menu compras -->
+  <record id="tecno_compras.menu_tecno_compras_root" model="ir.ui.menu">
+    <field name="groups_id" eval="[(6,0,[ref('hide_components.group_profile_tecno_admin')])]"/>
+  </record>
+
+</odoo>

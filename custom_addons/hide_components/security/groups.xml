@@ -12,4 +12,20 @@
     <!-- Opcional: categorízalo -->
     <field name="category_id" ref="base.module_category_hidden"/>
   </record>
+
+  <record id="group_view_legacy_purchase" model="res.groups">
+    <field name="name">TECNOPART: Ver Compra</field>
+    <!-- Opcional: categorízalo -->
+    <field name="category_id" ref="base.module_category_hidden"/>
+  </record>
+
+  <record id="group_view_legacy_menus" model="res.groups">
+    <field name="name">TECNOPART: Ver menu varios</field>
+    <!-- Opcional: categorízalo -->
+    <field name="category_id" ref="base.module_category_hidden"/>
+  </record>
+
+  <record id="group_profile_tecno_admin" model="res.groups">
+    <field name="name">TECNOPART: Administrador</field>
+  </record>
 </odoo>

@@ -1,0 +1,6 @@
+<odoo>
+  <!-- Aplica el grupo al árbol de Factura original -->
+  <record id="base.menu_management" model="ir.ui.menu">
+    <field name="groups_id" eval="[(6,0,[ref('hide_components.group_view_legacy_menus')])]"/>
+  </record>
+</odoo>
