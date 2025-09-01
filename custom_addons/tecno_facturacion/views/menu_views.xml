@@ -12,4 +12,10 @@
     <menuitem id="menu_tecno_facturacion_clients_payments" name="Pagos" parent="menu_tecno_facturacion_clients" action="account.action_account_payments" sequence="3"/>
     <menuitem id="menu_tecno_facturacion_clients_clients" name="Clientes" parent="menu_tecno_facturacion_clients" action="account.res_partner_action_customer" sequence="4"/>
 
+    <menuitem id="menu_tecno_facturacion_supplier" name="Proveedores" parent="menu_tecno_facturacion_root" sequence="20"/>
+    <menuitem id="menu_tecno_facturacion_supplier_invoices" name="Facturas" parent="menu_tecno_facturacion_supplier" action="account.action_move_in_invoice" sequence="1"/>
+    <menuitem id="menu_tecno_facturacion_supplier_refunds" name="Reembolsos" parent="menu_tecno_facturacion_supplier" action="account.action_move_in_refund_type" sequence="2"/>
+    <menuitem id="menu_tecno_facturacion_supplier_payments" name="Pagos" parent="menu_tecno_facturacion_supplier" action="account.action_account_payments_payable" sequence="3"/>
+    <menuitem id="menu_tecno_facturacion_supplier_clients" name="Clientes" parent="menu_tecno_facturacion_supplier" action="account.res_partner_action_supplier" sequence="4"/>
+
 </odoo> 
