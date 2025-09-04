@@ -1,4 +1,4 @@
-FROM python:3.11-slim
+FROM python:3.11-slim-bookworm
 
 # Instala dependencias de sistema
 RUN apt-get update && apt-get install -y \
@@ -10,13 +10,10 @@ RUN apt-get update && apt-get install -y \
     libpq-dev \
     libsasl2-dev \
     libldap2-dev \
-    libjpeg-dev \
     libffi-dev \
     libssl-dev \
     libjpeg62-turbo-dev \
     liblcms2-dev \
-    libblas-dev \
-    libatlas-base-dev \
     libevent-dev \
     libtiff-dev \
     libwebp-dev \
@@ -47,17 +44,15 @@ RUN useradd -m -d /opt/odoo -U -r -s /bin/bash odoo
 # Setea el directorio de trabajo
 WORKDIR /opt/odoo
 
-# Copia solo el requirements.txt para cachear mejor
-COPY ./odoo/requirements.txt ./requirements.txt
-
-# Instala dependencias de Python
-RUN pip install --upgrade pip && pip install -r requirements.txt
-
-# Instala inotify para el autoreload
-RUN pip install inotify
-
-# Copia todo el proyecto (core de Odoo y custom_addons)
+# Copia el core de Odoo primero y luego instala dependencias
 COPY ./odoo ./odoo
+
+# Instala dependencias de Python desde el requirements del core de Odoo
+RUN pip install --upgrade pip \
+    && if [ -f odoo/requirements.txt ]; then pip install -r odoo/requirements.txt; else echo "No se encontró odoo/requirements.txt, continuando..."; fi \
+    && pip install inotify
+
+# Copia custom_addons, config y scripts
 COPY ./custom_addons ./custom_addons
 COPY ./odoo.conf ./odoo.conf
 COPY ./scripts ./scripts
