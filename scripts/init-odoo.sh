@@ -14,6 +14,7 @@ DB_USER=${DB_USER:-odoo}
 DB_PASSWORD=${DB_PASSWORD:-odoo}
 DEV_MODE=${DEV_MODE:-0}
 ODOO_CONF=${ODOO_CONF:-odoo.conf}
+ODOO_ADMIN_PASSWORD=${ODOO_ADMIN_PASSWORD:-}
 
 ODOO_BIN="odoo/odoo-bin"
 
@@ -41,6 +42,9 @@ else
 fi
 
 RUN_ARGS=("python" "$ODOO_BIN" -c "$ODOO_CONF" --without-demo=all "${DEV_FLAGS[@]}")
+if [ -n "$ODOO_ADMIN_PASSWORD" ]; then
+    RUN_ARGS+=("--admin-passwd" "$ODOO_ADMIN_PASSWORD")
+fi
 
 # Inicialización si no hay tablas
 if check_db_initialized; then
@@ -48,7 +52,11 @@ if check_db_initialized; then
 else
     echo "[init] BD '$DB_NAME' nueva. Inicializando módulos base..."
     # Importante: no usar exec aquí para poder continuar al arranque normal
-    python "$ODOO_BIN" -c "$ODOO_CONF" -i base --without-demo=all "${DEV_FLAGS[@]}" --stop-after-init
+    INIT_ARGS=("python" "$ODOO_BIN" -c "$ODOO_CONF" -i base --without-demo=all "${DEV_FLAGS[@]}" --stop-after-init)
+    if [ -n "$ODOO_ADMIN_PASSWORD" ]; then
+        INIT_ARGS+=("--admin-passwd" "$ODOO_ADMIN_PASSWORD")
+    fi
+    "${INIT_ARGS[@]}"
     echo "[init] Inicialización completada."
 fi
 

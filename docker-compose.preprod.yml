@@ -1,7 +1,8 @@
 services:
   db:
-    # Usa los mismos valores por defecto, sin exponer puerto fuera del host
-    ports: []
+    # Usa los mismos valores por defecto, puerto solo en localhost (no público)
+    ports:
+      - "127.0.0.1:5432:5432"
     environment:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-odoo}
       POSTGRES_USER: ${POSTGRES_USER:-odoo}
@@ -19,6 +20,12 @@ services:
     # Mantén puerto 8069 publicado. Se recomienda ponerlo detrás de Nginx si expones internet
     ports:
       - "8069:8069"
+    # En preprod no montamos ./odoo para usar el código dentro de la imagen
+    # Sí montamos addons personalizados y volúmenes de datos
+    volumes:
+      - ./custom_addons:/opt/odoo/custom_addons
+      - odoo-filestore:/opt/odoo/.local/share/Odoo/filestore
+      - odoo-sessions:/opt/odoo/.local/share/Odoo/sessions
     # Opcional: límites de recursos básicos para ahorrar costos
     deploy:
       resources:
