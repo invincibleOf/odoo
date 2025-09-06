@@ -1,14 +1,30 @@
 services:
   db:
-    # Usa los mismos valores por defecto, puerto solo en localhost (no público)
+    image: postgres:16
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-odoo}
+      POSTGRES_USER: ${POSTGRES_USER:-odoo}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-odoo}
+    volumes:
+      - odoo-db-data:/var/lib/postgresql/data
+    # Puerto solo en localhost (no público)
     ports:
       - "127.0.0.1:5432:5432"
-    environment:
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-odoo}
-      POSTGRES_USER: ${POSTGRES_USER:-odoo}
-      POSTGRES_DB: ${POSTGRES_DB:-odoo}
+    restart: always
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-odoo} && psql -U ${POSTGRES_USER:-odoo} -d postgres -c \"SELECT 1 FROM pg_database WHERE datname = '${POSTGRES_DB:-odoo}'\" | grep -q 1 || psql -U ${POSTGRES_USER:-odoo} -d postgres -c 'CREATE DATABASE ${POSTGRES_DB:-odoo}'"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
 
   odoo:
+    build: .
+    ports:
+      - "8069:8069"
+    depends_on:
+      db:
+        condition: service_healthy
     environment:
       # Preproducción: sin modo dev por defecto, puedes activar con DEV_MODE=1 en .env
       DEV_MODE: ${DEV_MODE:-0}
@@ -17,23 +33,20 @@ services:
       DB_USER: ${POSTGRES_USER:-odoo}
       DB_PASSWORD: ${POSTGRES_PASSWORD:-odoo}
       ODOO_CONF: ${ODOO_CONF:-odoo.preprod.conf}
-    # Mantén puerto 8069 publicado. Se recomienda ponerlo detrás de Nginx si expones internet
-    ports:
-      - "8069:8069"
+      # Admin passwd opcional (recomendado ponerlo en .env)
+      ODOO_ADMIN_PASSWORD: ${ODOO_ADMIN_PASSWORD:-}
     # En preprod no montamos ./odoo para usar el código dentro de la imagen
-    # Sí montamos addons personalizados y volúmenes de datos
     volumes:
       - ./custom_addons:/opt/odoo/custom_addons
       - odoo-filestore:/opt/odoo/.local/share/Odoo/filestore
       - odoo-sessions:/opt/odoo/.local/share/Odoo/sessions
-    # Opcional: límites de recursos básicos para ahorrar costos
-    deploy:
-      resources:
-        limits:
-          cpus: '0.75'
-          memory: 1.5G
-        reservations:
-          memory: 512M
+    restart: always
+    # Nota: deploy.resources es ignorado por docker compose clásico, útil solo en Swarm
 
-# Nota: este archivo es un override. Úsalo con:
-# docker compose -f docker-compose.yml -f docker-compose.preprod.yml up -d --build
+volumes:
+  odoo-db-data:
+  odoo-filestore:
+  odoo-sessions:
+
+# Uso (preprod standalone):
+# docker compose -f docker-compose.preprod.yml up -d --build

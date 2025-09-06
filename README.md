@@ -134,9 +134,9 @@ Para un entorno de pruebas con pocos recursos, puedes usar la misma BD del docke
    cp .env.sample .env
    # edita .env y coloca una ODOO_ADMIN_PASSWORD fuerte
    ```
-2) Usa el override de preproducción (limita recursos y no expone Postgres):
+2) Usa el compose standalone de preproducción (limita recursos y no expone Postgres públicamente):
    ```bash
-   docker compose -f docker-compose.yml -f docker-compose.preprod.yml up -d --build
+   docker compose -f docker-compose.preprod.yml up -d --build
    ```
 3) Accede por el puerto 8069. Para Internet público, pon Nginx/Certbot delante o un Load Balancer de Lightsail con HTTPS.
 
