@@ -46,6 +46,8 @@ WORKDIR /opt/odoo
 
 # Copia el core de Odoo primero y luego instala dependencias
 COPY ./odoo ./odoo
+## Verifica que el código de Odoo esté presente (submódulo inicializado)
+RUN test -f odoo/odoo-bin || (echo "ERROR: No se encontró odoo/odoo-bin. ¿Inicializaste el submódulo 'odoo'? Ejecuta 'git submodule update --init --recursive' y reconstruye." && exit 1)
 
 # Instala dependencias de Python desde el requirements del core de Odoo
 RUN pip install --upgrade pip \
