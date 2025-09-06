@@ -1,0 +1,32 @@
+services:
+  db:
+    # Usa los mismos valores por defecto, sin exponer puerto fuera del host
+    ports: []
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-odoo}
+      POSTGRES_USER: ${POSTGRES_USER:-odoo}
+      POSTGRES_DB: ${POSTGRES_DB:-odoo}
+
+  odoo:
+    environment:
+      # Preproducción: sin modo dev por defecto, puedes activar con DEV_MODE=1 en .env
+      DEV_MODE: ${DEV_MODE:-0}
+      DB_NAME: ${POSTGRES_DB:-odoo}
+      DB_HOST: db
+      DB_USER: ${POSTGRES_USER:-odoo}
+      DB_PASSWORD: ${POSTGRES_PASSWORD:-odoo}
+      ODOO_CONF: ${ODOO_CONF:-odoo.preprod.conf}
+    # Mantén puerto 8069 publicado. Se recomienda ponerlo detrás de Nginx si expones internet
+    ports:
+      - "8069:8069"
+    # Opcional: límites de recursos básicos para ahorrar costos
+    deploy:
+      resources:
+        limits:
+          cpus: '0.75'
+          memory: 1.5G
+        reservations:
+          memory: 512M
+
+# Nota: este archivo es un override. Úsalo con:
+# docker compose -f docker-compose.yml -f docker-compose.preprod.yml up -d --build

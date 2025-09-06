@@ -125,3 +125,22 @@ docker exec -t tecno-parts-db-1 pg_dump -U odoo odoo > backup.sql
 ```bash
 cat backup.sql | docker exec -i tecno-parts-db-1 psql -U odoo -d odoo
 ```
+
+## Despliegue económico en Lightsail (preproducción)
+Para un entorno de pruebas con pocos recursos, puedes usar la misma BD del docker-compose y configuración más austera:
+
+1) Copia el archivo de ejemplo de variables y ajústalo:
+   ```bash
+   cp .env.sample .env
+   # edita .env y coloca una ODOO_ADMIN_PASSWORD fuerte
+   ```
+2) Usa el override de preproducción (limita recursos y no expone Postgres):
+   ```bash
+   docker compose -f docker-compose.yml -f docker-compose.preprod.yml up -d --build
+   ```
+3) Accede por el puerto 8069. Para Internet público, pon Nginx/Certbot delante o un Load Balancer de Lightsail con HTTPS.
+
+Notas:
+- En preprod, `DEV_MODE=0` por defecto (menos consumo). Puedes activarlo temporalmente cambiando `.env`.
+- El script `scripts/init-odoo.sh` inicializa `base` si la BD está vacía y luego arranca normal.
+- Postgres no expone el puerto fuera del host en preprod; administra la BD desde el contenedor si lo necesitas.

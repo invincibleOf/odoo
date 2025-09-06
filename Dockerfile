@@ -55,6 +55,7 @@ RUN pip install --upgrade pip \
 # Copia custom_addons, config y scripts
 COPY ./custom_addons ./custom_addons
 COPY ./odoo.conf ./odoo.conf
+COPY ./odoo.preprod.conf ./odoo.preprod.conf
 COPY ./scripts ./scripts
 
 # Crea directorios necesarios y asigna permisos
